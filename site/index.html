@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Status Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="header-main">
+        <h1>Service Status Dashboard</h1>
+        <p class="subtitle">IT Operations · Demo Environment</p>
+      </div>
+      <span class="release-badge" aria-label="Release version">Release v1</span>
+    </header>
+
+    <main class="content">
+      <section class="overall-banner status-degraded" aria-label="Overall service status">
+        <div class="overall-headline">
+          <span class="overall-dot" aria-hidden="true"></span>
+          <h2>Some services are affected</h2>
+        </div>
+        <dl class="status-counts" aria-label="Service status counts across all services">
+          <div class="count-item count-operational">
+            <dt>Operational</dt>
+            <dd id="count-operational">1</dd>
+          </div>
+          <div class="count-item count-degraded">
+            <dt>Degraded</dt>
+            <dd id="count-degraded">1</dd>
+          </div>
+          <div class="count-item count-outage">
+            <dt>Outage</dt>
+            <dd id="count-outage">1</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="services-section" aria-labelledby="services-heading">
+        <div class="services-toolbar">
+          <h2 id="services-heading">Services</h2>
+          <div class="filter-group">
+            <label for="status-filter">Filter by status</label>
+            <select id="status-filter" name="statusFilter">
+              <option value="ALL" selected>All statuses</option>
+              <option value="Operational">Operational</option>
+              <option value="Degraded">Degraded</option>
+              <option value="Outage">Outage</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="service-list" class="service-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="report-section" aria-labelledby="report-heading">
+        <h2 id="report-heading">Report an incident</h2>
+        <p class="report-help">Submit a demo incident note. No external alerts are sent.</p>
+
+        <form id="incident-form" novalidate>
+          <div class="field">
+            <label for="service-select">Service</label>
+            <select id="service-select" name="service" aria-describedby="service-error">
+              <option value="">Select a service</option>
+              <option value="Employee Portal">Employee Portal</option>
+              <option value="Payments API">Payments API</option>
+              <option value="Notification Service">Notification Service</option>
+            </select>
+            <p id="service-error" class="field-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="incident-summary">Incident summary</label>
+              <span id="summary-counter" class="char-counter">0 / 120 chars (min 10)</span>
+            </div>
+            <textarea
+              id="incident-summary"
+              name="summary"
+              rows="4"
+              placeholder="Describe what users are seeing (10–120 characters)..."
+              aria-describedby="summary-error summary-counter"
+            ></textarea>
+            <p id="summary-error" class="field-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit-btn">Submit demo report</button>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
