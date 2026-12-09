@@ -223,6 +223,16 @@ select {
   background-color: var(--bg-subtle);
 }
 
+.empty-state {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
 .service-card-header {
   display: flex;
   flex-wrap: wrap;

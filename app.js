@@ -6,8 +6,8 @@ const SERVICES = [
   },
   {
     name: "Payments API",
-    status: "Degraded",
-    update: "Payment confirmations may take longer than usual."
+    status: "Operational",
+    update: "Payment confirmations are back to normal."
   },
   {
     name: "Notification Service",
@@ -71,6 +71,14 @@ function renderServiceList(selectedStatus) {
       : SERVICES.filter((service) => service.status === selectedStatus);
 
   serviceListEl.innerHTML = "";
+
+  if (filtered.length === 0) {
+    const emptyItem = document.createElement("li");
+    emptyItem.className = "empty-state";
+    emptyItem.textContent = "No services match this status.";
+    serviceListEl.appendChild(emptyItem);
+    return;
+  }
 
   for (const service of filtered) {
     const item = document.createElement("li");

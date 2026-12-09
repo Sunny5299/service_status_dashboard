@@ -13,7 +13,7 @@
         <h1>Service Status Dashboard</h1>
         <p class="subtitle">IT Operations · Demo Environment</p>
       </div>
-      <span class="release-badge" aria-label="Release version">Release v1</span>
+      <span class="release-badge" aria-label="Release version">Release v2</span>
     </header>
 
     <main class="content">
@@ -25,11 +25,11 @@
         <dl class="status-counts" aria-label="Service status counts across all services">
           <div class="count-item count-operational">
             <dt>Operational</dt>
-            <dd id="count-operational">1</dd>
+            <dd id="count-operational">2</dd>
           </div>
           <div class="count-item count-degraded">
             <dt>Degraded</dt>
-            <dd id="count-degraded">1</dd>
+            <dd id="count-degraded">0</dd>
           </div>
           <div class="count-item count-outage">
             <dt>Outage</dt>
@@ -59,7 +59,7 @@
         <h2 id="report-heading">Report an incident</h2>
         <p class="report-help">Submit a demo incident note. No external alerts are sent.</p>
 
-        <form id="incident-form" novalidate>
+        <form id="incident-form-broken" novalidate>
           <div class="field">
             <label for="service-select">Service</label>
             <select id="service-select" name="service" aria-describedby="service-error">
