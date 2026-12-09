@@ -1,0 +1,90 @@
+name: Validate and Deploy Service Status Dashboard
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SITE_DIR: site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-pack:
+    name: Validate site and upload artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate site files and content
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SITE_DIR:-}" ]; then
+            echo "::error::SITE_DIR is not set."
+            exit 1
+          fi
+
+          if [ ! -d "$SITE_DIR" ]; then
+            echo "::error::Site directory '$SITE_DIR' does not exist."
+            exit 1
+          fi
+
+          for file in index.html styles.css app.js; do
+            filepath="$SITE_DIR/$file"
+            if [ ! -f "$filepath" ]; then
+              echo "::error::Missing required file: $filepath"
+              exit 1
+            fi
+            if [ ! -s "$filepath" ]; then
+              echo "::error::Required file is empty: $filepath"
+              exit 1
+            fi
+          done
+
+          if ! grep -q "Service Status Dashboard" "$SITE_DIR/index.html"; then
+            echo "::error::Missing required heading text 'Service Status Dashboard' in $SITE_DIR/index.html"
+            exit 1
+          fi
+
+          if ! grep -qE '<form[^>]*\bid=["'\'']incident-form["'\'']' "$SITE_DIR/index.html"; then
+            echo "::error::Missing form with id='incident-form' in $SITE_DIR/index.html"
+            exit 1
+          fi
+
+          node --check "$SITE_DIR/app.js" || {
+            echo "::error::JavaScript syntax check failed for $SITE_DIR/app.js"
+            exit 1
+          }
+
+          echo "Validation succeeded for '$SITE_DIR'."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.SITE_DIR }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate-and-pack
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
